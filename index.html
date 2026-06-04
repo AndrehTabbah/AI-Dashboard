@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskHR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title">AskHR · Admin Insights</div>
+        <div class="brand-sub"> </b></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill"><span class="dot"></span>All systems operational</span>
+      <span class="pill select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+        This month
+        <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="section-label">This month at a glance</p>
+  <section class="kpi-grid">
+
+    <!-- Active employees -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-name">Employees who used AskHR</div>
+        </div>
+        <div class="kpi-icon ic-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+      </div>
+      <div class="kpi-value tnum">342<small>/ 410</small></div>
+      <div class="kpi-foot">
+        <span class="delta up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 14l5-5 5 5"></path></svg>+8.6%</span>
+        <span class="muted">83% of staff · vs last month</span>
+      </div>
+    </div>
+
+    <!-- Power users -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-name">Power users — multiple/day</div>
+        </div>
+        <div class="kpi-icon ic-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+      </div>
+      <div class="kpi-value tnum">58</div>
+      <div class="kpi-foot">
+        <span class="delta up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 14l5-5 5 5"></path></svg>+12</span>
+        <span class="muted">≥ 2 sessions per day</span>
+      </div>
+    </div>
+
+    <!-- Total queries -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-name">Total queries</div>
+        </div>
+        <div class="kpi-icon ic-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+      </div>
+      <div class="kpi-value tnum">4,827</div>
+      <div class="spark" id="spark"></div>
+    </div>
+
+    <!-- Errors -->
+    <div class="card kpi">
+      <div class="kpi-top">
+        <div>
+          <div class="kpi-name">Error responses</div>
+        </div>
+        <div class="kpi-icon ic-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        </div>
+      </div>
+      <div class="kpi-value tnum">73<small>· 1.5% rate</small></div>
+      <button class="kpi-btn" id="open-errors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        View error log
+      </button>
+    </div>
+  </section>
+
+  <div class="main-grid">
+
+    <!-- LEFT: activity log -->
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Query log</h3>
+            <div class="sub">Every prompt is recorded — user, department, timestamp &amp; outcome</div>
+          </div>
+          <button class="head-action" id="export-log">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+            Export Excel
+          </button>
+        </div>
+        <div class="log-toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="log-search" type="text" placeholder="Search prompts, users, designations…">
+          </label>
+        </div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th class="th-drop">
+                <button class="th-btn" id="th-desg" type="button">
+                  Designation
+                  <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <div class="th-menu" id="menu-desg"></div>
+              </th>
+              <th>Prompt</th>
+              <th>Time</th>
+              <th class="th-drop">
+                <button class="th-btn" id="th-status" type="button">
+                  Status
+                  <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <div class="th-menu" id="menu-status"></div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: categories + satisfaction -->
+    <div class="col">
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Top question categories</h3>
+            <div class="sub">Where employees are asking the most</div>
+          </div>
+        </div>
+        <div class="cat-list" id="cat-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Answer satisfaction</h3>
+            <div class="sub">Thumbs feedback on responses</div>
+          </div>
+        </div>
+        <div class="sat">
+          <div class="donut">
+            <svg width="116" height="116" viewBox="0 0 116 116">
+              <circle cx="58" cy="58" r="50" fill="none" stroke="#eef1f5" stroke-width="14"></circle>
+              <circle cx="58" cy="58" r="50" fill="none" stroke="#16895a" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="28.3"></circle>
+            </svg>
+            <div class="pct"><b>91%</b><small>Positive</small></div>
+          </div>
+          <div class="sat-legend">
+            <div class="sat-row">
+              <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg></span>
+              <span class="lbl">Helpful</span>
+              <span class="n tnum">3,142</span>
+            </div>
+            <div class="sat-row">
+              <span class="ico neg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path></svg></span>
+              <span class="lbl">Not helpful</span>
+              <span class="n tnum">311</span>
+            </div>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini"><div class="n tnum">1.4s</div><div class="l">Avg response time</div></div>
+          <div class="mini"><div class="n tnum">11.2k</div><div class="l">Queries all-time</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="footnote"> InfiBot Admin Insights · Data Refreshed Every 2 Minutes · Last Sync 09:42 GST</p>
+</main>
+
+<!-- ERROR MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div class="mh-title">
+        <div class="mh-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+        </div>
+        <div>
+          <h2 id="modal-title">Error log</h2>
+          <div class="mh-sub"><span id="err-count">73</span> failed responses this month · prompt, message, user &amp; time</div>
+        </div>
+      </div>
+      <button class="x-btn" id="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="modal-tools">
+      <label class="search" style="flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input id="err-search" type="text" placeholder="Search error messages, prompts or users…">
+      </label>
+      <button class="ghost-btn" id="export-errors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+        Export Excel
+      </button>
+    </div>
+    <div class="modal-body" id="err-list"></div>
+  </div>
+</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
